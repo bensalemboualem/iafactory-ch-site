@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04201D">
+<title>IAFactory Swiss — Nouvelle version en construction</title>
+<meta name="description" content="IAFactory Swiss : la plateforme d'intelligence artificielle suisse. Nouvelle version en construction.">
+<style>
+:root{
+  --ink:#04201D;--ink2:#072B26;--panel:#0A322C;--line:#1B4A42;
+  --sand:#F3EBDD;--sand-dim:#B9B2A4;--brand:#2FD48A;--red:#FF4D4D;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--sand);background:
+  radial-gradient(900px 700px at 78% 55%,#0C3B34 0%,transparent 65%),
+  radial-gradient(700px 500px at 0% 0%,#0A3327 0%,transparent 70%),var(--ink);
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;
+  padding:clamp(18px,3.2vw,48px) clamp(18px,4vw,64px);gap:clamp(12px,2vw,28px)}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+.logo{line-height:1}
+.wordmark{font-weight:900;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.03em;position:relative;color:var(--sand)}
+.wordmark b{color:var(--brand);font-weight:900;position:relative}
+.wordmark .dl{position:relative;display:inline-block}
+.wordmark .dl::before{content:"";position:absolute;left:50%;top:-.02em;width:.26em;height:.26em;margin-left:-.13em;background:var(--brand);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(45deg)}}
+.tagline{margin-top:6px;font-size:clamp(10px,.95vw,14px);font-weight:700;letter-spacing:.28em;color:var(--sand-dim)}
+.tagline i{font-style:normal;color:var(--red);margin:0 .5em}
+#badge{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.1vw,17px);font-weight:600;color:var(--brand);padding:8px 16px;border-radius:99px;
+  border:1.5px solid color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 10%,transparent)}
+#badge i{width:10px;height:10px;border-radius:50%;background:var(--brand);animation:bping 1.8s ease-out infinite}
+@keyframes bping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+#lg{display:flex;gap:4px;padding:5px;border-radius:99px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent)}
+#lg button{font:600 clamp(12px,1vw,15px) var(--body);color:var(--sand-dim);background:transparent;border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+#lg button[aria-pressed="true"]{background:var(--brand);color:#04201D}
+#lg button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+
+#copy{align-self:center;max-width:720px}
+.kicker{font-size:clamp(12px,1vw,15px);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:18px}
+h1{font-size:clamp(34px,4.6vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:850}
+h1 em{font-style:normal;color:var(--brand)}
+h1 .ch{color:var(--red)}
+.sub{margin-top:22px;font-size:clamp(17px,1.55vw,24px);line-height:1.5;color:var(--sand-dim);max-width:600px}
+.sub b{color:var(--sand);font-weight:600}
+
+#prod{margin-top:clamp(24px,3vw,42px);position:relative;min-height:128px}
+.card{position:absolute;inset:0 auto auto 0;width:min(100%,560px);display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:20px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--panel)),var(--panel) 70%);border:1.5px solid color-mix(in srgb,var(--c) 50%,var(--line));
+  box-shadow:0 18px 50px -20px color-mix(in srgb,var(--c) 55%,transparent);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .55s ease,transform .55s ease}
+.card.on{opacity:1;transform:none}
+.ico{flex:0 0 64px;height:64px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.ico svg{width:34px;height:34px}
+.card h3{font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.01em;color:var(--c)}
+.card p{margin-top:4px;font-size:clamp(14px,1.15vw,17px);line-height:1.45;color:var(--sand)}
+
+#rail{grid-column:1/-1;display:flex;align-items:center;gap:clamp(6px,1vw,14px);flex-wrap:wrap}
+.stop{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);font-size:clamp(12px,1vw,15px);font-weight:600;color:var(--sand-dim);
+  transition:all .4s ease;cursor:pointer;background:transparent;font-family:var(--body)}
+.stop i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.5}
+.stop.on{color:var(--ink);background:var(--c);border-color:var(--c)}
+.stop.on i{background:var(--ink);opacity:1}
+.stop:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+
+#mapbox{position:relative;align-self:center;justify-self:center;width:100%;max-width:760px;aspect-ratio:16/11}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.pills{position:absolute;left:0;right:0;bottom:-4px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pills span{font-size:clamp(12px,1vw,15px);font-weight:600;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.pills span b{color:var(--red)}
+
+footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;
+  font-size:clamp(12px,1vw,15px);color:var(--sand-dim)}
+footer a{color:var(--brand);font-weight:600;text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--brand) 55%,transparent)}
+footer a:hover{color:var(--sand)}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto}
+  #mapbox{max-width:560px;order:3}
+  #copy{order:2}
+  #rail{order:4}
+  footer{order:5}
+  #prod{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" role="img" aria-label="iAFactory Switzerland, AI Platform">
+        <div class="wordmark"><b><span class="dl">ı</span>A</b>Factory</div>
+        <div class="tagline">SWITZERLAND<i>|</i>AI PLATFORM</div>
+      </div>
+      <div id="badge"><i></i><span>Site en construction</span></div>
+    </div>
+    <div id="lg" role="group" aria-label="Langue / Language / Sprache / Lingua">
+      <button type="button" data-l="fr" aria-pressed="true">Français</button>
+      <button type="button" data-l="de" aria-pressed="false">Deutsch</button>
+      <button type="button" data-l="it" aria-pressed="false">Italiano</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <main id="copy">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="h1"></h1>
+    <p class="sub" id="sub"></p>
+    <div id="prod" aria-live="polite"></div>
+  </main>
+
+  <div id="mapbox" aria-hidden="true">
+    <canvas id="map"></canvas>
+    <div class="pills"><span id="p1"></span><span id="p2"></span></div>
+  </div>
+
+  <nav id="rail" aria-label="Produits"></nav>
+
+  <footer>
+    <div id="foot"></div>
+    <div>© 2026 IAFactory Swiss · <span id="city"></span></div>
+  </footer>
+</div>
+
+<script>
+(()=>{
+const MAIL='<a href="mailto:contact@iafactory.ch">contact@iafactory.ch</a>';
+const ICONS={
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
+ council:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.5"/><circle cx="5" cy="15" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M12 8.5v4M7 14l3.2-1.6M17 14l-3.2-1.6"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/></svg>',
+ notebook:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg>',
+ legal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M6.5 7 3.5 13a3 3 0 0 0 6 0zM17.5 7l-3 6a3 3 0 0 0 6 0z"/></svg>',
+ formation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>'
+};
+const PROD=[["chat","#2FD48A"],["council","#F5B841"],["notebook","#60A5FA"],["legal","#FF5A5A"],["formation","#B794F6"]];
+const T={
+ fr:{title:"IAFactory Swiss — Nouvelle version en construction",badge:"Site en construction",kicker:"Plateforme IA suisse",
+  h1:'Une plateforme. Toute l\'IA. <em>Pour la <span class="ch">Suisse</span>.</em>',
+  sub:"Notre nouvelle version est en construction. <b>Elle sera en ligne très bientôt.</b>",
+  p:[["Chat","Les meilleurs modèles d'IA, dans une seule interface."],["Council","Plusieurs IA débattent. Vous obtenez une réponse argumentée."],["Notebook","Posez vos questions à vos propres documents."],["IA juridique","Vos questions juridiques, appuyées sur le droit suisse."],["Formation","Formez vos équipes à l'IA, pas à pas."]],
+  p1:'<b>✚</b> Plateforme suisse · Genève',p2:"FR · DE · IT · EN",foot:"Contact : "+MAIL,city:"Genève",rail:"Produits"},
+ de:{title:"IAFactory Swiss — Neue Version im Aufbau",badge:"Website im Aufbau",kicker:"Schweizer KI-Plattform",
+  h1:'Eine Plattform. Die ganze KI. <em>Für die <span class="ch">Schweiz</span>.</em>',
+  sub:"Unsere neue Version ist im Aufbau. <b>Sie ist sehr bald online.</b>",
+  p:[["Chat","Die besten KI-Modelle in einer einzigen Oberfläche."],["Council","Mehrere KIs diskutieren. Sie erhalten eine begründete Antwort."],["Notebook","Stellen Sie Ihren eigenen Dokumenten Fragen."],["Rechts-KI","Ihre Rechtsfragen, gestützt auf Schweizer Recht."],["Schulung","Schulen Sie Ihre Teams in KI, Schritt für Schritt."]],
+  p1:'<b>✚</b> Schweizer Plattform · Genf',p2:"FR · DE · IT · EN",foot:"Kontakt: "+MAIL,city:"Genf",rail:"Produkte"},
+ it:{title:"IAFactory Swiss — Nuova versione in costruzione",badge:"Sito in costruzione",kicker:"Piattaforma IA svizzera",
+  h1:'Una piattaforma. Tutta l\'IA. <em>Per la <span class="ch">Svizzera</span>.</em>',
+  sub:"La nostra nuova versione è in costruzione. <b>Sarà online molto presto.</b>",
+  p:[["Chat","I migliori modelli di IA, in un'unica interfaccia."],["Council","Più IA discutono. Ottenete una risposta argomentata."],["Notebook","Fate domande ai vostri documenti."],["IA giuridica","Le vostre domande giuridiche, basate sul diritto svizzero."],["Formazione","Formate i vostri team all'IA, passo dopo passo."]],
+  p1:'<b>✚</b> Piattaforma svizzera · Ginevra',p2:"FR · DE · IT · EN",foot:"Contatto: "+MAIL,city:"Ginevra",rail:"Prodotti"},
+ en:{title:"IAFactory Swiss — New version under construction",badge:"Site under construction",kicker:"Swiss AI platform",
+  h1:'One platform. All of AI. <em>For <span class="ch">Switzerland</span>.</em>',
+  sub:"Our new version is under construction. <b>It will be online very soon.</b>",
+  p:[["Chat","The best AI models, in a single interface."],["Council","Several AIs debate. You get a reasoned answer."],["Notebook","Ask questions to your own documents."],["Legal AI","Your legal questions, grounded in Swiss law."],["Training","Train your teams in AI, step by step."]],
+  p1:'<b>✚</b> Swiss platform · Geneva',p2:"FR · DE · IT · EN",foot:"Contact: "+MAIL,city:"Geneva",rail:"Products"}
+};
+const $=s=>document.querySelector(s);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L="fr",cur=0,fixedProd=false,timer=null;
+
+function build(){
+  const d=T[L];
+  document.documentElement.lang=L;document.title=d.title;
+  $("#badge span").textContent=d.badge;$("#kicker").textContent=d.kicker;
+  $("#h1").innerHTML=d.h1;$("#sub").innerHTML=d.sub;
+  $("#p1").innerHTML=d.p1;$("#p2").textContent=d.p2;$("#foot").innerHTML=d.foot;$("#city").textContent=d.city;
+  $("#rail").setAttribute("aria-label",d.rail);
+  $("#prod").innerHTML=PROD.map(([k,c],i)=>`<div class="card" style="--c:${c}" data-i="${i}"><div class="ico">${ICONS[k]}</div><div><h3>${d.p[i][0]}</h3><p>${d.p[i][1]}</p></div></div>`).join("");
+  $("#rail").innerHTML=PROD.map(([k,c],i)=>`<button type="button" class="stop" style="--c:${c}" data-i="${i}"><i></i>${d.p[i][0]}</button>`).join("");
+  document.querySelectorAll(".stop").forEach(b=>b.addEventListener("click",()=>{fixedProd=true;show(+b.dataset.i)}));
+  document.querySelectorAll("#lg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L?"true":"false"));
+  show(cur);
+}
+function show(i){
+  cur=i;
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",+c.dataset.i===i));
+  document.querySelectorAll(".stop").forEach(c=>c.classList.toggle("on",+c.dataset.i===i));
+}
+document.querySelectorAll("#lg button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("iaf-lang",L)}catch(e){}build()}));
+try{const s=localStorage.getItem("iaf-lang");if(T[s])L=s;else{const n=(navigator.language||"fr").slice(0,2).toLowerCase();if(T[n])L=n}}catch(e){}
+build();
+if(!RM)timer=setInterval(()=>{if(!fixedProd)show((cur+1)%PROD.length)},3400);
+
+/* ---------- Switzerland dot map ---------- */
+const POLY=[[5.96,46.14],[6.13,46.14],[6.29,46.26],[6.24,46.31],[6.52,46.40],[6.82,46.38],[6.79,46.13],[7.04,45.93],[7.86,45.92],[8.09,46.25],[8.44,46.46],[8.46,46.23],[8.72,46.10],[8.85,45.97],[9.02,45.82],[9.09,45.90],[9.03,46.04],[9.28,46.50],[9.46,46.47],[9.55,46.30],[9.96,46.38],[10.05,46.23],[10.16,46.24],[10.10,46.42],[10.25,46.57],[10.49,46.62],[10.39,46.70],[10.48,46.86],[10.39,46.99],[10.10,46.85],[9.88,47.02],[9.60,47.06],[9.48,47.10],[9.56,47.29],[9.66,47.38],[9.56,47.53],[9.18,47.66],[8.88,47.66],[8.72,47.70],[8.57,47.81],[8.40,47.70],[8.23,47.62],[7.90,47.56],[7.59,47.59],[7.50,47.46],[7.15,47.49],[6.99,47.45],[6.94,47.29],[6.70,47.06],[6.46,46.91],[6.43,46.76],[6.11,46.57],[6.12,46.41],[5.96,46.14]];
+const GVA=[6.143,46.204];
+const cv=$("#map"),cx=cv.getContext("2d");
+let W=0,H=0,dots=[],gva=[0,0],t0=performance.now(),DPR=1;
+function inside(x,y){let c=false;for(let i=0,j=POLY.length-1;i<POLY.length;j=i++){const[xi,yi]=POLY[i],[xj,yj]=POLY[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function layout(){
+  const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  const k=Math.cos(46.8*Math.PI/180),x0=5.9,x1=10.55,y0=45.78,y1=47.86;
+  const sx=(W*.92)/((x1-x0)*k),sy=(H*.78)/(y1-y0),s=Math.min(sx,sy);
+  const ox=(W-(x1-x0)*k*s)/2,oy=(H*.86-(y1-y0)*s)/2;
+  const P=(lo,la)=>[ox+(lo-x0)*k*s,oy+(y1-la)*s];
+  const step=Math.max(7,Math.round(W/62));dots=[];
+  for(let py=0;py<H;py+=step)for(let px=0;px<W;px+=step){
+    const lo=x0+(px-ox)/(k*s),la=y1-(py-oy)/s;
+    if(inside(lo,la)){const a=Math.random()*Math.PI*2,rr=W*(.4+Math.random()*.6);dots.push({x:px,y:py,sx:W/2+Math.cos(a)*rr,sy:H/2+Math.sin(a)*rr,d:Math.random()*.9,ph:Math.random()*6.28})}
+  }
+  gva=P(GVA[0],GVA[1]);
+}
+const ease=u=>u<0?0:u>1?1:1-Math.pow(1-u,3);
+function frame(now){
+  const t=RM?99:(now-t0)/1000;
+  cx.clearRect(0,0,W,H);
+  const col=PROD[cur][1];
+  for(const p of dots){
+    const u=ease((t-p.d)/1.8),x=p.sx+(p.x-p.sx)*u,y=p.sy+(p.y-p.sy)*u;
+    const dist=Math.hypot(p.x-gva[0],p.y-gva[1]);
+    const wave=Math.max(0,1-Math.abs(dist-((t*140)%(W*1.1)))/40);
+    const tw=.55+.25*Math.sin(t*1.6+p.ph)+.5*wave;
+    cx.globalAlpha=Math.min(1,tw)*u;cx.fillStyle=wave>.15?col:"#3FB98A";
+    cx.beginPath();cx.arc(x,y,1.6+wave*1.4,0,6.283);cx.fill();
+  }
+  cx.globalAlpha=1;
+  const a=ease((t-1.6)/.8);
+  if(a>0){
+    for(let i=0;i<3;i++){const ph=((t*.7+i/3)%1);cx.strokeStyle="rgba(255,77,77,"+(.6*(1-ph)*a)+")";cx.lineWidth=2;cx.beginPath();cx.arc(gva[0],gva[1],6+ph*42,0,6.283);cx.stroke()}
+    cx.fillStyle="#FF4D4D";cx.beginPath();cx.arc(gva[0],gva[1],6*a,0,6.283);cx.fill();
+    cx.fillStyle="#fff";cx.fillRect(gva[0]-3*a,gva[1]-.9*a,6*a,1.8*a);cx.fillRect(gva[0]-.9*a,gva[1]-3*a,1.8*a,6*a);
+    cx.globalAlpha=a;cx.fillStyle="#F3EBDD";cx.font="600 "+Math.max(12,W/48)+"px system-ui,sans-serif";cx.textBaseline="middle";
+    cx.fillText(T[L].city,gva[0]+16,gva[1]-18);cx.globalAlpha=1;
+  }
+  if(!RM)requestAnimationFrame(frame);
+}
+layout();requestAnimationFrame(frame);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();if(RM)frame(0)},150)});
+})();
+</script>
+</body>
+</html>
